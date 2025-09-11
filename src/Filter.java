@@ -1,5 +1,5 @@
 public interface Filter
 {
-    boolean accept(Object x);
+    public boolean accept(Object x);
 }
 
