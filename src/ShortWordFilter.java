@@ -1,18 +1,12 @@
 public class ShortWordFilter implements Filter
 {
-    //    Provide a class ShortWordFilter
-    //    which implements the Filter interface
-    //    whose accept method accepts all strings of length < 5.
     @Override
-    public boolean accept(Object x) {
+    public boolean accept(Object x)
+    {
+        //    Provide a class ShortWordFilter
+        //    which implements the Filter interface
+        //    whose accept method accepts all strings of length < 5.
         String word = (String) x;
-        if (word.length() < 5)
-        {
-            return (true);
-        }
-        else
-        {
-            return (false);
-        }
+            return word.length() < 5;
     }
 }

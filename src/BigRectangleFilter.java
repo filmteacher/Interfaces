@@ -10,10 +10,6 @@ public class BigRectangleFilter implements Filter
     public boolean accept(Object x)
     {
         Rectangle rect = (Rectangle) x;
-        if (rect.height * 2 + rect.width * 2 > 10) {
-            return (true);
-        } else {
-            return (false);
-        }
+        return (rect.height * 2 + rect.width * 2 > 10);
     }
 }

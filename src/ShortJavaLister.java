@@ -1,6 +1,64 @@
+import javax.swing.*;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Scanner;
+
 public class ShortJavaLister
 {
 //    Then write a java main program ShortLister.java
 //    that lets the user pick a text file (JFileChooser)
 //    which uses the filter to display the short words from the file.
+    public static void main(String[] args)
+    {
+        
+        try
+        {
+            JFileChooser chooser = new JFileChooser();
+            Scanner inFile;
+            String line;
+
+            // set the chooser to the project src directory
+            Path target = new File(System.getProperty("user.dir")).toPath();
+            target = target.resolve("src");
+            chooser.setCurrentDirectory(target.toFile());
+
+            if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION)
+            {
+                target = chooser.getSelectedFile().toPath();  // this is a File object not a String filename
+                inFile = new Scanner(target);
+
+                while (inFile.hasNextLine())
+                {
+                    line = inFile.nextLine();
+                    String[] items = line.split(" ");
+
+                    for (int i = 0; i < items.length; i++) {
+                        items[i] = items[i].trim();
+                        String word = items[i];
+                        ShortWordFilter shortwordfilter = new ShortWordFilter();
+
+                        if (shortwordfilter.accept(word)) {
+                            System.out.print(word + " ");
+                        }
+                    }
+                }
+
+                inFile.close();
+            } else {  // User did not pick a file, closed the chooser
+                System.out.println("Sorry, you must select a file! Terminating!");
+            }
+        } 
+        catch (FileNotFoundException ex) 
+        {
+        System.out.println("File Not Found Error");
+        ex.printStackTrace();
+        } 
+        catch (IOException ex) // code to handle this exception
+        {
+        System.out.println("IOException Error");
+        ex.printStackTrace();
+        }
+    }
 }
