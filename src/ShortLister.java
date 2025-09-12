@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
 
-public class ShortJavaLister
+public class ShortLister
 {
 //    Then write a java main program ShortLister.java
 //    that lets the user pick a text file (JFileChooser)
