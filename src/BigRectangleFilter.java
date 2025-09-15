@@ -1,11 +1,17 @@
 import java.awt.*;
 
+/**
+ * This class implements the Filter interface and has a single method.
+ * @author bennetrd
+ */
+
 public class BigRectangleFilter implements Filter
 {
-    //    Provide a class BigRectangleFilter
-    //    which implements the Filter interface
-    //    whose accept method accepts all java Rectangle objects that have a perimeter > 10.
-    //    Rectangle is an existing java class, so use it do not create your own!
+    /**
+     * This method returns true if the perimeter of the Rectangle is greater than 10.
+     * @param x
+     * @return
+     */
     @Override
     public boolean accept(Object x)
     {

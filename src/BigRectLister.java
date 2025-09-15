@@ -1,14 +1,22 @@
 import java.awt.Rectangle;
 import java.util.ArrayList;
 
+/**
+ * @author bennetrd
+ */
+
 public class BigRectLister
 {
+    /**
+     * This program creates an ArrayList of 10 Rectangles,
+     * passing each Rectangle to a BigRectangleFilter,
+     * which prints those that have a perimeter > 10.
+     * @param args
+     */
+
     public static void main(String[] args)
     {
-        //    Then write a program BigRectLister.java
-        //    that creates an ArrayList of 10 Rectangles
-        //    making sure that you have several that are under and several that are over a perimeter of 10.
-        //    List the rectangles that have big perimeters.
+
 
         ArrayList<Rectangle> rectList = new ArrayList<>();
 
@@ -30,7 +38,5 @@ public class BigRectLister
                 System.out.println(rectList.get(i));
             }
         }
-
     }
-
 }
